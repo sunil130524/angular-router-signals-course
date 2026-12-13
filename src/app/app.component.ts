@@ -12,12 +12,13 @@ import {DevToolbarComponent} from './shared/dev-toolbar/dev-toolbar.component';
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
     imports: [
-        MessagesComponent,
-        LoadingComponent,
-        ConfirmDialogComponent,
-        NgLogoComponent,
-        DevToolbarComponent,
-    ],
+    MessagesComponent,
+    LoadingComponent,
+    ConfirmDialogComponent,
+    NgLogoComponent,
+    DevToolbarComponent,
+    RouterOutlet
+],
 })
 export class AppComponent {
     readonly auth = inject(AuthService);
