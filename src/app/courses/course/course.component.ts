@@ -1,48 +1,51 @@
-import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
+import {Component, computed, effect, inject, input, OnDestroy, signal} from '@angular/core';
+import {RouterLink, RouterOutlet} from '@angular/router';
+import {Title} from '@angular/platform-browser';
 import {Course} from '../model/course';
+import {LessonProgressService} from '../services/lesson-progress.service';
 
+export type CourseOutletData = {captionsEnabled: boolean};
 
 @Component({
     selector: 'course',
     templateUrl: './course.component.html',
     styleUrls: ['./course.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [],
 })
-export class CourseComponent implements OnInit {
+export class CourseComponent implements OnDestroy {
+    readonly course = input.required<Course>();
+    readonly couponCode = input<string>();
 
-  course:Course;
+    private readonly title = inject(Title);
+    protected readonly progress = inject(LessonProgressService);
 
-  couponCode:string;
+    protected readonly captionsEnabled = signal(false);
+    protected readonly outletData = computed<CourseOutletData>(() => ({
+        captionsEnabled: this.captionsEnabled(),
+    }));
 
-  constructor(private route:ActivatedRoute) {
+    protected readonly progressPercent = computed(() =>
+        Math.round((this.progress.visitedCount() / this.course().lessonsCount) * 100)
+    );
 
-  }
+    constructor() {
+        console.log('[Course] created');
+        effect(() => {
+            const course = this.course();
+            this.title.setTitle(course.description);
+            this.progress.initialize(course.url);
+        });
+    }
 
+    onActivate(component: unknown) {
+        console.log('[Course outlet] activated:', (component as any)?.constructor?.name);
+    }
 
-  ngOnInit() {
+    onDeactivate(component: unknown) {
+        console.log('[Course outlet] deactivated:', (component as any)?.constructor?.name);
+    }
 
-      this.course = this.route.snapshot.data["course"];
-
-      this.couponCode = this.route.snapshot.queryParamMap.get("couponCode");
-
-  }
-
-  confirmExit() {
-      return confirm(`Are you sure you want to exit ${this.course.description}?`)
-  }
-
-
+    ngOnDestroy() {
+        console.log('[Course] destroyed');
+    }
 }
-
-
-
-
-
-
-
-
-
-
-

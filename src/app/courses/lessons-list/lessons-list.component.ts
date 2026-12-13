@@ -1,26 +1,23 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {ActivatedRoute} from "@angular/router";
-import {LessonSummary} from "../model/lesson-summary";
+import {Component, inject, input, OnDestroy} from '@angular/core';
+import {RouterLink} from '@angular/router';
+import {LessonSummary} from '../model/lesson-summary';
+import {LessonProgressService} from '../services/lesson-progress.service';
 
 @Component({
     selector: 'lessons-list',
     templateUrl: './lessons-list.component.html',
     styleUrls: ['./lessons-list.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [],
 })
-export class LessonsListComponent implements OnInit {
+export class LessonsListComponent implements OnDestroy {
+    readonly lessons = input<LessonSummary[]>([]);
+    protected readonly progress = inject(LessonProgressService);
 
-  lessons:LessonSummary[];
+    constructor() {
+        console.log('[LessonsList] created');
+    }
 
-  constructor(private route:ActivatedRoute) {
-
-  }
-
-  ngOnInit() {
-
-    this.lessons = this.route.snapshot.data["lessons"];
-
-  }
-
+    ngOnDestroy() {
+        console.log('[LessonsList] destroyed');
+    }
 }

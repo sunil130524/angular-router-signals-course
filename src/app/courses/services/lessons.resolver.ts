@@ -1,24 +1,9 @@
-import {Injectable} from '@angular/core';
-import {ActivatedRouteSnapshot, Resolve, RouterStateSnapshot} from '@angular/router';
-import {LessonSummary} from '../model/lesson-summary';
-import {Observable} from 'rxjs';
-import {CoursesService} from './courses.service';
+import {inject} from '@angular/core';
+import {ResolveFn} from '@angular/router';
+import {HttpClient} from '@angular/common/http';
+import {firstValueFrom} from 'rxjs';
+import {LessonsResponse, LessonSummary} from '../model/lesson-summary';
 
-
-@Injectable()
-export class LessonsResolver implements Resolve<LessonSummary[]> {
-
-    constructor(private courses: CoursesService) {
-
-    }
-
-    resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot):
-        Observable<LessonSummary[]> {
-
-        const courseUrl = route.paramMap.get("courseUrl");
-
-        return this.courses.loadAllCourseLessonsSummary(courseUrl);
-
-    }
-
-}
+export const lessonsResolver: ResolveFn<LessonSummary[]> = async (route) => {
+    return [];
+};

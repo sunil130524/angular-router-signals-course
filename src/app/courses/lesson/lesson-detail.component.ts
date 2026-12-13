@@ -1,44 +1,37 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {ActivatedRoute, Router} from "@angular/router";
-import {LessonDetail} from "../model/lesson-detail";
-import {Observable} from "rxjs";
-import {map} from "rxjs/operators";
+import {Component, effect, inject, input, OnDestroy, Signal} from '@angular/core';
+import {ActivatedRoute, Router, RouterLink, ROUTER_OUTLET_DATA} from '@angular/router';
+import {Title} from '@angular/platform-browser';
+import {LessonDetail} from '../model/lesson-detail';
+import {LessonProgressService} from '../services/lesson-progress.service';
+import {VideoPlaceholderComponent} from '../../shared/video-placeholder/video-placeholder.component';
 
 @Component({
     selector: 'lesson',
     templateUrl: './lesson-detail.component.html',
     styleUrls: ['./lesson-detail.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [VideoPlaceholderComponent],
 })
-export class LessonDetailComponent implements OnInit {
+export class LessonDetailComponent implements OnDestroy {
+    private readonly title = inject(Title);
+    private readonly progress = inject(LessonProgressService);
 
-  lesson$: Observable<LessonDetail>;
+    readonly lesson = input<LessonDetail>();
+    readonly courseUrl = input<string>();
 
-  constructor(private route: ActivatedRoute, private router: Router) {
-
-    console.log("Created LessonDetailComponent...");
-
-  }
-
-  ngOnInit() {
-
-      this.lesson$ = this.route.data.pipe(map(data => data["lesson"]));
-
-  }
-
-    previous(lesson: LessonDetail) {
-
-      this.router.navigate(['lessons', lesson.seqNo - 1],
-          {relativeTo: this.route.parent});
-
+    constructor() {
+        console.log('[LessonDetail] created');
+        effect(() => {
+            const lesson = this.lesson();
+            if (lesson) {
+                this.title.setTitle(lesson.description);
+                this.progress.markVisited(lesson.seqNo);
+            }
+        });
     }
 
+    reloadLesson() {}
 
-    next(lesson: LessonDetail) {
-
-        this.router.navigate(['lessons', lesson.seqNo + 1],
-            {relativeTo: this.route.parent});
-
+    ngOnDestroy() {
+        console.log('[LessonDetail] destroyed');
     }
 }

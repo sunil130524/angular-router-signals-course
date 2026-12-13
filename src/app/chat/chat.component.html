@@ -1,18 +1,18 @@
-<div class="chat-container mat-elevation-z7">
-
-  <h2>How can we help you?</h2>
-
-  <textarea placeholder="Type Your Message Here"></textarea>
-
-  <div class="buttons-container">
-
-    <button mat-raised-button color="primary">Send Message</button>
-
-    <button mat-raised-button
-        [routerLink]="[ '../', {outlets: {chat: null}}]">
-        Close Chat
-    </button>
-
-  </div>
-
+<div class="chat-widget">
+    <div class="chat-header">
+        <span class="material-icons chat-icon">chat_bubble</span>
+        <span>Helpdesk Chat</span>
+        <a class="chat-close" title="Close chat">
+            <span class="material-icons">close</span>
+        </a>
+    </div>
+    <div class="chat-body">
+        <textarea class="form-control" placeholder="How can we help you?"></textarea>
+    </div>
+    <div class="chat-footer">
+        <button type="button" class="btn btn-primary btn-sm">
+            <span class="material-icons">send</span>
+            Send
+        </button>
+    </div>
 </div>

@@ -1,86 +1,50 @@
-import {Injectable} from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import {Observable,of} from 'rxjs';
-import {map, shareReplay} from 'rxjs/operators';
-import {Course} from "../model/course";
-import {LessonDetail} from "../model/lesson-detail";
-import {LessonSummary} from "../model/lesson-summary";
+import {Service, inject, Signal} from '@angular/core';
+import {HttpClient, httpResource} from '@angular/common/http';
+import {firstValueFrom} from 'rxjs';
+import {Course, CoursesResponse} from '../model/course';
+import {LessonDetail} from '../model/lesson-detail';
+import {LessonsResponse, LessonSummary} from '../model/lesson-summary';
 
-
-@Injectable()
+@Service()
 export class CoursesService {
+    private http = inject(HttpClient);
 
-    constructor(private http:HttpClient) {
-
+    allCourses() {
+        return httpResource<Course[]>(() => '/api/courses', {
+            parse: (res) => (res as CoursesResponse).payload,
+        });
     }
 
-    loadCourseByUrl(courseUrl:string) {
-       return this.http.get<Course>(`/api/courses/${courseUrl}`)
-            .pipe(
-              shareReplay()
-            );
+    courseByUrl(courseUrl: Signal<string>) {
+        return httpResource<Course>(() => `/api/courses/${courseUrl()}`);
     }
 
-    loadAllCourseLessonsSummary(courseUrl:string): Observable<LessonSummary[]> {
-        return this.http.get<LessonSummary[]>('/api/lessons', {
-            params: {
-                pageSize: "10000",
-                courseUrl
-            }
-        })
-            .pipe(
-                map(res => res["payload"]),
-                shareReplay()
-            );
+    lessonsSummary(courseUrl: Signal<string>) {
+        return httpResource<LessonSummary[]>(() => ({
+            url: '/api/lessons',
+            params: {pageSize: '10000', courseUrl: courseUrl()},
+        }), {
+            parse: (res) => (res as LessonsResponse).payload,
+        });
     }
 
-    loadAllCourses(): Observable<Course[]> {
-        return this.http.get<Course[]>("/api/courses")
-            .pipe(
-                map(res => res["payload"]),
-                shareReplay()
-            );
+    lessonDetail(courseUrl: Signal<string>, lessonSeqNo: Signal<string>) {
+        return httpResource<LessonDetail>(() => ({
+            url: '/api/lesson-details',
+            params: {courseUrl: courseUrl(), lessonSeqNo: lessonSeqNo()},
+        }));
     }
 
-
-    saveCourse(courseId:string, changes: Partial<Course>):Observable<any> {
-        return this.http.put(`/api/courses/${courseId}`, changes)
-            .pipe(
-                shareReplay()
-            );
+    searchLessons(search: Signal<string>) {
+        return httpResource<LessonSummary[]>(() => ({
+            url: '/api/lessons',
+            params: {filter: search(), pageSize: '100'},
+        }), {
+            parse: (res) => (res as LessonsResponse).payload,
+        });
     }
 
-
-    searchLessons(search:string): Observable<LessonSummary[]> {
-        return this.http.get<LessonSummary[]>('/api/lessons', {
-            params: {
-                filter: search,
-                pageSize: "100"
-            }
-        })
-            .pipe(
-                map(res => res["payload"]),
-                shareReplay()
-            );
+    async saveCourse(courseId: string, changes: Partial<Course>) {
+        await firstValueFrom(this.http.put(`/api/courses/${courseId}`, changes));
     }
-
-
-  loadLessonDetail(courseUrl: string, lessonSeqNo: string):Observable<LessonDetail> {
-    return this.http.get<LessonDetail>(`/api/lesson-details`, {
-      params: {
-        courseUrl,
-        lessonSeqNo
-      }
-    })
-      .pipe(
-        shareReplay()
-      );
-  }
 }
-
-
-
-
-
-
-

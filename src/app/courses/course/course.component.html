@@ -1,31 +1,46 @@
-<ng-container>
+<div class="page-container">
+    <div class="course-layout">
 
-  <div class="course">
+        <aside class="course-sidebar">
+            <div class="course-hero">
+                <img class="course-image" [src]="course().iconUrl" [alt]="course().description">
+                <h1 class="course-title">{{ course().description }}</h1>
+                @if (couponCode()) {
+                    <div class="coupon-badge">
+                        🎉 Use code <strong>{{ couponCode() }}</strong> for a discount!
+                    </div>
+                }
 
-    <h2>{{course.description}}</h2>
+                <div class="course-settings">
+                    <button class="captions-toggle" [class.active]="captionsEnabled()"
+                            (click)="captionsEnabled.set(!captionsEnabled())">
+                        <span class="material-icons">closed_caption</span>
+                        Captions {{ captionsEnabled() ? 'On' : 'Off' }}
+                    </button>
+                </div>
 
-    @if (couponCode) {
-      <h3 class="discount">
-        Use {{couponCode}} for a huge discount!
-      </h3>
-    }
+                <div class="course-progress">
+                    <div class="course-progress-header">
+                        <span class="course-progress-label">Your progress</span>
+                        <span class="course-progress-count">{{ progress.visitedCount() }} / {{ course().lessonsCount }}</span>
+                    </div>
+                    <div class="course-progress-track">
+                        <div class="course-progress-fill" [style.width.%]="progressPercent()"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
 
-    @if (course) {
-      <img class="course-thumbnail" [src]="course.iconUrl">
-    }
+        <div class="course-content">
 
-    <router-outlet></router-outlet>
+            <a class="back-link">
+                <span class="material-icons" aria-hidden="true">arrow_back</span>
+                All Courses
+            </a>
 
-  </div>
+            <!-- router-outlet goes here -->
 
-</ng-container>
+        </div>
 
-
-
-
-
-
-
-
-
-
+    </div>
+</div>

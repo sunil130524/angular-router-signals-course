@@ -1,70 +1,61 @@
-<mat-sidenav-container fullscreen>
+<header class="top-nav">
+    <div class="nav-inner">
 
-  <mat-toolbar color="primary">
-
-    <div class="toolbar-tools">
-
-      <a class="menu-item" mat-button routerLink="/courses"
-        routerLinkActive="menu-item-active"
-        [routerLinkActiveOptions]="{exact:true}">
-        <span>Courses</span>
-      </a>
-
-      <a class="menu-item" mat-button routerLink="/about"
-        routerLinkActive="menu-item-active">
-        <span>About</span>
-      </a>
-
-      @if (auth.isLoggedOut$ | async) {
-        <a mat-button class="menu-item"
-          routerLink="/login"
-          routerLinkActive="menu-item-active">
-          <mat-icon>account_circle</mat-icon>
-          <span>Login</span>
+        <a class="nav-brand">
+            <ng-logo [size]="28" class="brand-icon" />
+            <span class="brand-text">Angular Router In Depth (Signals Edition)</span>
         </a>
-      }
+
+        <ul class="nav-links">
+            <li>
+                <a class="nav-link">
+                    <span class="material-icons">grid_view</span>
+                    Courses
+                </a>
+            </li>
+            <li>
+                <a class="nav-link">
+                    <span class="material-icons">info</span>
+                    About
+                </a>
+            </li>
+            @if (auth.isLoggedOut()) {
+                <li>
+                    <a class="nav-link">
+                        <span class="material-icons">person</span>
+                        Login
+                    </a>
+                </li>
+            }
+        </ul>
+
+        <div class="nav-actions">
+            @if (auth.isLoggedIn()) {
+                <a class="btn-icon" title="Helpdesk Chat">
+                    <span class="material-icons">chat_bubble</span>
+                </a>
+            }
+            @if (auth.isLoggedIn()) {
+                <button class="btn-icon" (click)="logout()" title="Logout">
+                    <span class="material-icons">logout</span>
+                </button>
+            }
+            @if (auth.user()) {
+                <div class="nav-avatar" aria-label="Logged in">
+                    <ng-logo [size]="21" />
+                </div>
+            }
+        </div>
 
     </div>
+</header>
 
-    @if (auth.isLoggedIn$ | async) {
-      <a mat-button class="menu-item"
-        [routerLink]="[{outlets: {chat: ['helpdesk-chat']}}]">
-        <mat-icon>help</mat-icon>
-      </a>
-    }
+<messages />
+<loading />
+<confirm-dialog />
 
-    @if (auth.isLoggedIn$ | async) {
-      <a mat-button class="menu-item" (click)="logout()">
-        <mat-icon>exit_to_app</mat-icon>
-        <span>Logout</span>
-      </a>
-    }
+<main class="app-main">
+    <!-- router-outlet goes here -->
+</main>
 
-
-    <div class="filler"></div>
-
-    @if ((auth.user$ | async); as user) {
-      <img class="profile-picture" [src]="user.pictureUrl">
-    }
-
-
-
-  </mat-toolbar>
-
-  <messages></messages>
-
-  <loading [detectRoutingOngoing]="true"></loading>
-
-  <router-outlet></router-outlet>
-
-</mat-sidenav-container>
-
-<router-outlet name="chat"></router-outlet>
-
-
-
-
-
-
-
-
+<dev-toolbar />

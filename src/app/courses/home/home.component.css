@@ -1,11 +1,40 @@
-
-
-.courses-panel {
-    max-width: 400px;
-    margin: 0 auto;
+.courses-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
 }
 
+.courses-panel-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-.page-title {
-  font-family: "Roboto";
+.section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #E40035, #9717E7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.section-icon .material-icons {
+    font-size: 18px;
+}
+
+.courses-panel-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.course-section {
+    margin-bottom: 48px;
 }

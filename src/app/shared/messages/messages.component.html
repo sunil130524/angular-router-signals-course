@@ -1,15 +1,12 @@
-
-@if ((errors$ | async); as errors) {
-  @if (showMessages) {
-    <div class="messages-container">
-      @for (error of errors; track error) {
-        <div class="message">
-          {{error}}
+@if (errors().length && showMessages()) {
+    <div class="messages-container" role="alert">
+        <div class="messages-body">
+            @for (error of errors(); track error) {
+                <p class="message-text">{{ error }}</p>
+            }
         </div>
-      }
-      <mat-icon class="close" (click)="onClose()">close</mat-icon>
+        <button class="messages-close" (click)="onClose()" type="button" aria-label="Dismiss">
+            <span class="material-icons" aria-hidden="true">close</span>
+        </button>
     </div>
-  }
 }
-
-

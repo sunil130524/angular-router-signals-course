@@ -1,18 +1,12 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import {ActivatedRoute} from "@angular/router";
+import {Component} from '@angular/core';
+import {RouterLink} from '@angular/router';
 
 @Component({
     selector: 'chat',
     templateUrl: './chat.component.html',
     styleUrls: ['./chat.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [],
 })
-export class ChatComponent implements OnInit {
-
-  constructor(private route:ActivatedRoute) { }
-
-  ngOnInit(): void {
-  }
+export class ChatComponent  {
 
 }
