@@ -6,7 +6,7 @@
             <span class="brand-text">Angular Router In Depth (Signals Edition)</span>
         </a>
 
-        <ul class="nav-links">
+        <ul class="nav-links" routerLinkActive="active">
             <li>
                 <a class="nav-link">
                     <span class="material-icons">grid_view</span>
@@ -14,14 +14,14 @@
                 </a>
             </li>
             <li>
-                <a class="nav-link">
+                <a class="nav-link" routerLink="/about" routerLinkActive="active">
                     <span class="material-icons">info</span>
                     About
                 </a>
             </li>
             @if (auth.isLoggedOut()) {
                 <li>
-                    <a class="nav-link">
+                    <a class="nav-link" routerLink="/login" routerLinkActive="active">
                         <span class="material-icons">person</span>
                         Login
                     </a>
